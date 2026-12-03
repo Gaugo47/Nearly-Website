@@ -1,5 +1,5 @@
 
-import { sitePath, absoluteUrl } from "../site";
+import { sitePath, absoluteUrl, playStoreUrl } from "../site";
 import { organization, organizationId, websiteId, jsonLd } from "../seo";
 import SiteNav from "../SiteNav";
 import SiteFooter from "../SiteFooter";
@@ -93,12 +93,12 @@ const spicyGames = [
 
 const faqs = [
   { question: "Pour qui est Nearly ?", answer: "Pour les amis, les familles et les couples, avec la même place pour chaque lien. Vous pouvez avoir plusieurs espaces : votre bande, votre famille, votre couple. À distance ou sous le même toit." },
-  { question: "Quand pourrai-je télécharger l’application ?", answer: "Nearly arrive bientôt sur iOS et Android. Inscrivez-vous à la liste d’attente pour recevoir un e-mail au lancement." },
+  { question: "Quand pourrai-je télécharger l’application ?", answer: "Nearly est disponible sur Android, sur Google Play. La version iPhone arrive bientôt : inscrivez-vous à la liste d’attente pour recevoir un e-mail à sa sortie." },
   { question: "Les outils du site nécessitent-ils un compte ?", answer: "Non. Les questions, le test de jeu et le calculateur s’essaient gratuitement sur le site, sans compte Nearly." },
   { question: "Nearly est-il gratuit ?", answer: "Oui, l’accès est gratuit : le calendrier partagé, la carte des souvenirs, les capsules temporelles, le compagnon et les jeux à deux font partie de l’offre gratuite. Un abonnement Premium optionnel, à 9,99 € par mois ou 59,99 € par an, débloque des fonctionnalités supplémentaires." },
   { question: "Quelle différence avec une messagerie ou un réseau social ?", answer: "Nearly ne remplace pas votre messagerie et n’a ni fil public ni abonnés. Chaque espace est réservé aux personnes que vous invitez et s’organise autour de petits rituels : une question du jour, un moment en photo, un jeu, un souvenir à garder." },
   { question: "Nearly est-il réservé aux relations à distance ?", answer: "Non. Le compteur de retrouvailles, la carte et les questions à révélation commune aident quand on vit loin, mais les rituels, le calendrier partagé et les souvenirs servent aussi sous le même toit." },
-  { question: "Sur quels appareils et dans quelles langues ?", answer: "Nearly est prévu sur iPhone et sur Android, en français et en anglais. Le site et ses outils gratuits sont déjà disponibles dans les deux langues." },
+  { question: "Sur quels appareils et dans quelles langues ?", answer: "Nearly est disponible sur Android et arrive bientôt sur iPhone, en français et en anglais. Le site et ses outils gratuits sont déjà disponibles dans les deux langues." },
   { question: "Comment fonctionnent les espaces privés ?", answer: "Chaque relation garde ses échanges et ses souvenirs dans son espace. Party et Spicy disposent de coffres photo verrouillés. Le mode Spicy est réservé aux adultes et s’active avec un consentement partagé." },
 ];
 
@@ -106,14 +106,18 @@ const structuredData = {
   "@context": "https://schema.org",
   "@graph": [
     organization,
-    { "@type": "WebSite", "@id": websiteId, name: "Nearly", url: absoluteUrl("/"), inLanguage: store.language, publisher: { "@id": organizationId } },
+    { "@type": "WebSite", "@id": websiteId, name: "Nearly", alternateName: ["Nearly app", "Application Nearly", "Hello Nearly"], url: absoluteUrl("/"), inLanguage: store.language, publisher: { "@id": organizationId } },
     {
       "@type": "SoftwareApplication",
       name: "Nearly",
+      // Several unrelated apps share the name: the alternate names and the domain tell them apart.
+      alternateName: ["Nearly app", "Application Nearly", "Nearly — Proches, même à distance"],
       url: absoluteUrl("/"),
       publisher: { "@id": organizationId },
       applicationCategory: "LifestyleApplication",
       operatingSystem: "iOS, Android",
+      installUrl: playStoreUrl,
+      downloadUrl: playStoreUrl,
       inLanguage: ["fr", "en"],
       description:
         "Un espace privé pour chaque lien : amis, famille et couple. Nearly rapproche vos proches avec des questions, des rituels, des souvenirs et des moments partagés.",
@@ -167,14 +171,14 @@ export default function Home() {
 
       <section className="store-hero" id="top">
         <div className="store-hero__copy">
-          <p className="store-chip"><span className="store-chip__dot" aria-hidden="true" /> Bientôt sur iOS &amp; Android</p>
+          <p className="store-chip"><span className="store-chip__dot" aria-hidden="true" /> Disponible sur Android · bientôt sur iPhone</p>
           <h1>Proches,<br /><span className="store-pill">même à distance.</span></h1>
           <p className="store-hero__lede">Un « bien rentré ? », une photo un peu floue, votre prochain fou rire. Un espace privé pour garder vos amis, votre famille et votre moitié tout près.</p>
           <div className="store-hero__actions">
-            <a className="store-button" href="#liste-attente">Rejoindre la liste d’attente <ArrowIcon /></a>
-            <a className="store-link" href="#vos-liens">Voir l’app <span aria-hidden="true">→</span></a>
+            <a className="store-button" href={playStoreUrl} target="_blank" rel="noopener noreferrer">Télécharger sur Google Play <ArrowIcon /></a>
+            <a className="store-link" href="#liste-attente">Sur iPhone ? Être prévenu·e <span aria-hidden="true">→</span></a>
           </div>
-          <p className="store-hero__reassurance">On vous écrit quand l’app est prête. Tout simplement.</p>
+          <p className="store-hero__reassurance">Gratuit sur Android. Sur iPhone, on vous écrit dès la sortie.</p>
           <ul className="store-spaces" aria-label="Les espaces Nearly">
             <li className="store-spaces__couple">Couple</li>
             <li className="store-spaces__friends">Amis</li>
@@ -322,9 +326,9 @@ export default function Home() {
       <section className="waitlist" id="liste-attente" aria-labelledby="liste-attente-titre">
         <span id="telecharger" className="anchor-alias" aria-hidden="true" />
         <div className="waitlist-copy">
-          <p className="eyebrow"><span /> Bientôt sur iOS &amp; Android</p>
+          <p className="eyebrow"><span /> Bientôt sur iPhone</p>
           <h2 id="liste-attente-titre">La suite,<br /><em>avec vos proches.</em></h2>
-          <p className="waitlist-intro">Rejoignez la liste d’attente pour être prévenu·e au lancement. Vos attentes nous aident à construire Nearly.</p>
+          <p className="waitlist-intro">Nearly est déjà sur <a href={playStoreUrl} target="_blank" rel="noopener noreferrer">Google Play</a>. Rejoignez la liste d’attente pour être prévenu·e de la sortie sur iPhone. Vos attentes nous aident à construire Nearly.</p>
           <p className="waitlist-reassurance">Des nouvelles de Nearly, une désinscription en un clic.</p>
         </div>
         <WaitlistForm />

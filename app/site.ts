@@ -23,6 +23,7 @@ export const waitlistReady = Boolean(waitlistEndpoint && turnstileSiteKey);
 
 // Public store listings. Empty until each store is open to everyone: the
 // invite page then says the app is coming instead of linking to nowhere.
+// Google Play is live since December 2026, so its listing is the default.
 function storeUrl(value: string, host: string) {
   try {
     const url = new URL(value);
@@ -30,7 +31,7 @@ function storeUrl(value: string, host: string) {
   } catch { return ""; }
 }
 export const appStoreUrl = storeUrl(process.env.NEXT_PUBLIC_APP_STORE_URL || "", "apps.apple.com");
-export const playStoreUrl = storeUrl(process.env.NEXT_PUBLIC_PLAY_STORE_URL || "", "play.google.com");
+export const playStoreUrl = storeUrl(process.env.NEXT_PUBLIC_PLAY_STORE_URL || "https://play.google.com/store/apps/details?id=com.nearlyapp.nearlyapp", "play.google.com");
 
 // Public beacon token, not a Cloudflare API key. Missing/invalid means disabled.
 const configuredAnalyticsToken = process.env.NEXT_PUBLIC_CLOUDFLARE_ANALYTICS_TOKEN || "";
