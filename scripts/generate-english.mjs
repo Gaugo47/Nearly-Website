@@ -20,7 +20,7 @@ imports.set(resolve("app/language.ts"), resolve(`${outputRoot}/en/_components/la
 const catalog = existsSync("translations/en.json") ? JSON.parse(readFileSync("translations/en.json", "utf8")) : {};
 const normalize = value => value.replace(/\s+/g, " ").trim();
 const isText = node => ts.isJsxText(node) || ts.isStringLiteral(node) || ts.isNoSubstitutionTemplateLiteral(node) || ts.isTemplateHead(node) || ts.isTemplateMiddle(node) || ts.isTemplateTail(node);
-const technical = new Set(["use client", "use server", "noopener noreferrer", "Nearly", "Party", "Spicy", "Party Lab", "Mochi", "FAQ", "Euro", "CHF", "n8n", "Frankfurter", "Gauthier DEFOY", "Contact", "Conversations", "Rectification", "Opposition", "Limitation", "Portabilité"]);
+const technical = new Set(["use client", "use server", "noopener noreferrer", "Nearly", "Nearly app", "Hello Nearly","Party", "Spicy", "Party Lab", "Mochi", "FAQ", "Euro", "CHF", "n8n", "Frankfurter", "Gauthier DEFOY", "Contact", "Conversations", "Rectification", "Opposition", "Limitation", "Portabilité"]);
 function needsTranslation(node, value) {
   if (!/[a-zA-ZÀ-ÿ]/.test(value) || technical.has(value)) return false;
   if (ts.isJsxText(node)) return true;
