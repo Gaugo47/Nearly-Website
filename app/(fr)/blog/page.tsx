@@ -47,7 +47,7 @@ export default function BlogPage() {
     ],
   };
   return (
-    <main className="blog-hub">
+    <main className="blog-hub tone-yellow">
       <SiteNav current="blog" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
       <header className="blog-intro">
@@ -66,7 +66,7 @@ export default function BlogPage() {
       {(["guide", "comparison"] as const).map(kind => (
         <section className="blog-collection" id={kind === "guide" ? "guides" : "comparatifs"} key={kind} aria-labelledby={`${kind}-title`}>
           <div className="blog-collection__heading"><p className="eyebrow">{kind === "guide" ? "À essayer au quotidien" : "Choisir selon vos envies"}</p><h2 id={`${kind}-title`}>{kind === "guide" ? "Petites idées, grands liens." : "Une app pour votre lien."}</h2>
-            <p>{kind === "guide" ? "Couple, amis ou famille : prenez ce qui vous ressemble." : "Nos sélections par usage, avec les points forts, les limites et les sources. Comparatifs rédigés par Nearly ; application Nearly à venir."}</p>
+            <p>{kind === "guide" ? "Couple, amis ou famille : prenez ce qui vous ressemble." : "Nos sélections par usage, avec les points forts, les limites et les sources. Comparatifs rédigés par Nearly."}</p>
           </div>
           <div className="blog-grid">{articles.filter(article => article.kind === kind).map(article => <BlogCard article={article} key={article.slug} />)}</div>
         </section>

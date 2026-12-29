@@ -14,6 +14,7 @@ export const metadata: Metadata = {
 export default function JoinPage() {
   return (
     <main className="join-page">
+      <img className="join-cast" src={sitePath("/accueil/img/pet-bear.webp")} alt="" width={420} height={420} />
       <a className="join-brand" href={sitePath("/")} aria-label="Nearly, accueil">
         <img src={sitePath("/media/nearly-app-icon-liquid-glass-v2.png")} alt="Nearly" width={56} height={56} />
       </a>

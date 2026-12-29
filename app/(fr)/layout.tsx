@@ -1,14 +1,18 @@
 import { pageAlternates } from "../language";
 import type { Metadata, Viewport } from "next";
-import { Caveat, Inter } from "next/font/google";
+import { Bowlby_One, Caveat, Inter, Overpass } from "next/font/google";
 import { siteUrl, sitePath, absoluteUrl } from "../site";
 import "../globals.css";
+import "../theme.css";
 import AnalyticsConsent from "../AnalyticsConsent";
 import { shareTitle, shareDescription, shareImage } from "../social-preview";
 
 // Same typefaces as the App Store visuals, self-hosted at build time.
 const inter = Inter({ subsets: ["latin"], weight: ["500", "600", "700", "800", "900"], variable: "--font-inter", display: "swap" });
-const caveat = Caveat({ subsets: ["latin"], weight: ["600"], variable: "--font-caveat", display: "swap" });
+const caveat = Caveat({ subsets: ["latin"], weight: ["600", "700"], variable: "--font-caveat", display: "swap" });
+// The sticker letters of the titles.
+const bowlby = Bowlby_One({ subsets: ["latin"], weight: "400", variable: "--font-bowlby", display: "swap" });
+const overpass = Overpass({ subsets: ["latin"], weight: "800", variable: "--font-overpass", display: "swap" });
 
 export const metadata: Metadata = {
     metadataBase: new URL(`${siteUrl}/`),
@@ -73,7 +77,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="fr" className={`${inter.variable} ${caveat.variable}`}>
+    <html lang="fr" className={`${inter.variable} ${caveat.variable} ${bowlby.variable} ${overpass.variable}`}>
       <body><AnalyticsConsent>{children}</AnalyticsConsent></body>
     </html>
   );

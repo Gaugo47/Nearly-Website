@@ -136,7 +136,7 @@ export default function GameMatch() {
             <p>{result.description}</p>
             <div className="game-result__actions">
               <a className="button button--primary" href={sitePath(result.play.href)}>{result.play.label} <span aria-hidden="true">↗</span></a>
-              <a className="game-result__waitlist" href={sitePath("/#liste-attente")}>Rejoindre la liste d’attente</a>
+              <a className="game-result__waitlist" href={sitePath("/#telecharger")}>Télécharger Nearly</a>
               <button type="button" onClick={restart}>Refaire le test</button>
             </div>
           </div>

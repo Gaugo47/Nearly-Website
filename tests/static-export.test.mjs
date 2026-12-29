@@ -50,7 +50,7 @@ test("both languages expose matching pages, canonical URLs and alternate languag
 });
 test("exports public SEO and GitHub Pages assets", async () => {
   const html = await readFile(join(root, "index.html"), "utf8");
-  assert.match(html, /<h1>Proches,<br\/><span class="store-pill">même à distance\.<\/span><\/h1>/);
+  assert.match(html, /<h1[^>]*aria-label="Proches, même à distance\."/);
   assert.match(html, /SoftwareApplication/);
   assert.ok(html.includes(`${origin}/media/nearly-social-en-v7.png`));
   assert.match(html, /property="og:title" content="Nearly — Close, even far apart\."/);

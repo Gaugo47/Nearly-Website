@@ -1,16 +1,14 @@
 import { sitePath } from "./site";
+import Logo from "./Logo";
 import { AnalyticsSettingsButton } from "./AnalyticsConsent";
 
 export default function SiteFooter() {
   return (
-    <footer>
-      <a className="footer-logo" href={sitePath("/")} aria-label="Nearly, accueil">
-        <img src={sitePath("/media/nearly-app-icon-liquid-glass-v2.png")} alt="Nearly" />
-      </a>
-      <p>Proches, même à distance.</p>
-      <div>
+    <footer className="foot">
+      <div className="foot__brand"><Logo /><p>Proches, même à distance.</p></div>
+      <div className="foot__links">
         <a href={sitePath("/")}>L’application</a>
-        <a href={sitePath("/outils/")}>Outils &amp; activités</a>
+        <a href={sitePath("/outils/")}>Jeux &amp; outils</a>
         <a href={sitePath("/blog/")}>Blog</a>
         <a href={sitePath("/#faq")}>FAQ</a>
         <a href={sitePath("/contact/")}>Contact &amp; assistance</a>

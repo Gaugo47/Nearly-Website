@@ -45,20 +45,23 @@ export default function ColorGuessPage() {
     ],
   };
   return (
-    <main className="tool-page tool-page--focused">
+    <main className="tool-page tool-page--focused tone-yellow">
       <SiteNav current="tools" />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
-      <div className="tool-breadcrumb"><a href={sitePath("/outils/")}>← Outils &amp; activités</a><span>Devine la couleur</span></div>
+      <div className="tool-breadcrumb"><a href={sitePath("/outils/")}>← Jeux &amp; outils</a><span>Devine la couleur</span></div>
 
-      <header className="tool-hero tool-hero--color">
+      <div className="playground">
+      <header className="playground__copy">
+        <img className="playground__art" src={sitePath("/accueil/img/iso-colorguess.webp")} alt="" width={260} height={260} />
         <p className="eyebrow"><span /> Jeu gratuit · Seul ou à deux</p>
         <h1>Devine la<br /><em>couleur.</em></h1>
         <p>Une couleur, trois curseurs, et votre mémoire. Jouez en solo, ou faites deviner votre couleur à quelqu’un avec un simple indice.</p>
       </header>
 
-      <section className="color-game-section" aria-label="Jeu Devine la couleur">
+      <section className="playground__play" aria-label="Jeu Devine la couleur">
         <ColorGuess />
       </section>
+      </div>
 
       <ToolGuide
         title="Comment jouer"
@@ -68,7 +71,7 @@ export default function ColorGuessPage() {
         tools={[{ label: "Faire le test des langages de l’amour", href: "/test-langage-amour/" }, { label: "Piocher une question à deux", href: "/questions-couple/" }]}
       />
 
-      <aside className="tools-note"><p>D’autres mini-jeux à deux et en groupe vous attendent dans Nearly, avec vos espaces et vos souvenirs partagés.</p><a href={sitePath("/#liste-attente")}>Rejoindre la liste d’attente <span aria-hidden="true">↗</span></a></aside>
+      <aside className="tools-note"><p>D’autres mini-jeux à deux et en groupe vous attendent dans Nearly, avec vos espaces et vos souvenirs partagés.</p><a href={sitePath("/#telecharger")}>Télécharger Nearly <span aria-hidden="true">↗</span></a></aside>
       <SiteFooter />
     </main>
   );

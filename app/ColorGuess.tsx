@@ -197,7 +197,7 @@ export default function ColorGuess() {
           <div className="color-game__end">
             <button className="color-game__action" type="button" onClick={() => start(mode)}>Rejouer <span aria-hidden="true">→</span></button>
             <button className="color-game__link" type="button" onClick={() => setPhase("menu")}>Changer de mode</button>
-            <a className="color-game__link" href={sitePath("/#liste-attente")}>Rejoindre la liste d’attente <span aria-hidden="true">↗</span></a>
+            <a className="color-game__link" href={sitePath("/#telecharger")}>Télécharger Nearly <span aria-hidden="true">↗</span></a>
           </div>
         </div>
       )}

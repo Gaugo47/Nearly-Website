@@ -1,5 +1,8 @@
 @import "tailwindcss";
 
+/* Base styles. theme.css and home.css are not in a layer, so they always win over these. */
+@layer legacy {
+
 :root {
   --cream: #fbf6ef;
   --paper: #fffaf4;
@@ -2237,3 +2240,4 @@ footer a:not(.footer-logo), .analytics-settings { min-height: 44px; display: inl
   .color-game__timer { animation: none; }
 }
 .love-test .game-match__footer { margin-top: 18px; }
+}

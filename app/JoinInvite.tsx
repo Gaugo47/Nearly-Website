@@ -80,7 +80,7 @@ export default function JoinInvite() {
             <p>Une fois Nearly installée, revenez sur ce lien et touchez « Ouvrir dans Nearly ».</p>
           </>
         ) : (
-          <p>Nearly arrive très bientôt sur l’App Store et Google Play. Une fois l’application installée, touchez « J’ai reçu un code » et saisissez le code ci-dessus.</p>
+          <p>Nearly est disponible sur Google Play et arrive bientôt sur l’App Store. Une fois l’application installée, touchez « J’ai reçu un code » et saisissez le code ci-dessus.</p>
         )}
       </div>
     </div>

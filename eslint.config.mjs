@@ -8,6 +8,8 @@ const eslintConfig = defineConfig([
   { rules: { "react-hooks/set-state-in-effect": "off" } },
   // Override default ignores of eslint-config-next.
   globalIgnores([
+    // Third-party library, copied as is.
+    "public/accueil/js/three.min.js",
     // Default ignores of eslint-config-next:
     ".next/**",
     "out/**",

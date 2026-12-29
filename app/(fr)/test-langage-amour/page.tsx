@@ -46,18 +46,19 @@ export default function LoveLanguagePage() {
     ],
   };
   return (
-    <main className="tool-page tool-page--focused">
+    <main className="tool-page tool-page--focused tone-lilac">
       <SiteNav current="tools" />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
-      <div className="tool-breadcrumb"><a href={sitePath("/outils/")}>← Outils &amp; activités</a><span>Langages de l’amour</span></div>
-      <section className="game-taster game-taster--love section">
-        <div className="game-taster__intro">
+      <div className="tool-breadcrumb"><a href={sitePath("/outils/")}>← Jeux &amp; outils</a><span>Langages de l’amour</span></div>
+      <section className="playground">
+        <div className="playground__copy">
+          <img className="playground__art" src={sitePath("/accueil/img/o-heart.webp")} alt="" width={260} height={260} />
           <p className="eyebrow"><span /> 10 choix · 2 minutes</p>
           <h1>Votre langage de<br /><em>l’amour.</em></h1>
           <p>Découvrez ce qui vous fait vous sentir aimé·e, puis comparez avec votre moitié.</p>
           <small className="love-test__disclaimer">Test indicatif inspiré des cinq langages décrits par Gary Chapman. Ce n’est ni le test officiel ni un diagnostic.</small>
         </div>
-        <LoveLanguageTest />
+        <div className="playground__play"><LoveLanguageTest /></div>
       </section>
 
       <ToolGuide
@@ -68,7 +69,7 @@ export default function LoveLanguagePage() {
         tools={[{ label: "Piocher une question à deux", href: "/questions-couple/" }, { label: "Jouer à Devine la couleur", href: "/devine-la-couleur/" }]}
       />
 
-      <aside className="tools-note"><p>Dans Nearly, une question du jour et des rituels à deux aident à entretenir ces attentions au quotidien.</p><a href={sitePath("/#liste-attente")}>Rejoindre la liste d’attente <span aria-hidden="true">↗</span></a></aside>
+      <aside className="tools-note"><p>Dans Nearly, une question du jour et des rituels à deux aident à entretenir ces attentions au quotidien.</p><a href={sitePath("/#telecharger")}>Télécharger Nearly <span aria-hidden="true">↗</span></a></aside>
       <SiteFooter />
     </main>
   );

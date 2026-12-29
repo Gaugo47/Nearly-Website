@@ -68,7 +68,7 @@ export default async function ArticlePage({ params }: Props) {
     ],
   };
   return (
-    <main className="blog-article-page">
+    <main className="blog-article-page tone-yellow">
       <SiteNav current="blog" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }} />
       <article className="blog-article">
@@ -93,7 +93,7 @@ export default async function ArticlePage({ params }: Props) {
         </div>
       </article>
       <section className="blog-related" aria-labelledby="related-title"><p className="eyebrow">Pour continuer</p><h2 id="related-title">D’autres idées pour vos liens.</h2><div className="blog-grid">{related.map(item => <BlogCard article={item} key={item.slug} />)}</div></section>
-      <aside className="blog-cta"><div><p className="eyebrow">Proches, même à distance.</p><h2>Votre prochain petit moment.</h2><p>Nearly arrive bientôt sur iOS et Android. Inscrivez-vous pour être informé du lancement.</p></div><a className="button button--primary" href={sitePath("/#liste-attente")}>Rejoindre la liste d’attente <span aria-hidden="true">↗</span></a></aside>
+      <aside className="blog-cta"><div><p className="eyebrow">Proches, même à distance.</p><h2>Votre prochain petit moment.</h2><p>Nearly est disponible sur Android. Sur iPhone, inscrivez-vous pour être informé de la sortie.</p></div><a className="button button--primary" href={sitePath("/#liste-attente")}>Rejoindre la liste d’attente <span aria-hidden="true">↗</span></a></aside>
       <SiteFooter />
     </main>
   );

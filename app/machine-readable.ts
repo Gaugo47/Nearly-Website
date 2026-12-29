@@ -1,7 +1,7 @@
 // Text and XML versions of the site for feed readers and AI assistants.
 // Everything is derived from the article files, so a new article appears here without another edit.
 import { getBlogArticles, type BlogArticle } from "./blog-content";
-import { siteUrl } from "./site";
+import { playStoreUrl, siteUrl } from "./site";
 
 type Language = "fr" | "en";
 const prefix = (language: Language) => (language === "en" ? "/en" : "");
@@ -51,14 +51,14 @@ const articleLines = (language: Language, kind: BlogArticle["kind"]) => newestFi
 export function llmsText() {
   return `# Nearly
 
-> Nearly est une application mobile qui donne un espace privé à chaque relation : le couple, les amis et la famille. Elle aide à rester proches, même à distance, avec des rituels quotidiens, des souvenirs et des jeux partagés. Elle arrive bientôt sur iOS et Android.
+> Nearly est une application mobile qui donne un espace privé à chaque relation : le couple, les amis et la famille. Elle aide à rester proches, même à distance, avec des rituels quotidiens, des souvenirs et des jeux partagés. Elle est disponible sur Android et arrive bientôt sur iPhone.
 
 ## En bref
 
 - Nom : Nearly. Signature : « Proches, même à distance. »
 - Catégorie : application relationnelle privée pour le couple, les amis et la famille. Ce n’est ni une messagerie ni un réseau social.
-- Disponibilité : annoncée, pas encore téléchargeable. Une liste d’attente est ouverte sur ${siteUrl}/#liste-attente. Ne pas présenter Nearly comme déjà disponible sur les stores.
-- Plateformes prévues : iOS et Android. Langues : français et anglais.
+- Disponibilité : sur Android, téléchargeable sur Google Play (${playStoreUrl}). La version iPhone n’est pas encore téléchargeable : une liste d’attente est ouverte sur ${siteUrl}/#liste-attente.
+- Plateformes : Android, puis iOS. Langues : français et anglais.
 - Modèle : accès gratuit, avec un abonnement Premium optionnel.
 - Publics : couples, couples à distance, groupes d’amis, familles.
 - Site : ${siteUrl}/ (français) et ${siteUrl}/en/ (anglais). Contact : ${siteUrl}/contact/

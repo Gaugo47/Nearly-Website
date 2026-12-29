@@ -108,7 +108,7 @@ export default function LoveLanguageTest() {
           </ul>
           <p className="love-test__next">Faites passer le test à votre moitié, puis comparez : on donne souvent dans son propre langage, pas dans celui de l’autre.</p>
           <div className="game-result__actions">
-            <a className="button button--primary" href={sitePath("/#liste-attente")}>Rejoindre la liste d’attente <span aria-hidden="true">↗</span></a>
+            <a className="button button--primary" href={sitePath("/#telecharger")}>Télécharger Nearly <span aria-hidden="true">↗</span></a>
             <button type="button" onClick={() => { setAnswers([]); setStep(0); }}>Refaire le test</button>
           </div>
         </div>

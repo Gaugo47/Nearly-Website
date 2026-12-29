@@ -31,7 +31,7 @@ const faqs = [
   { question: "Peut-on exclure quelqu’un d’une dépense ?", answer: "Oui. Pour chaque frais, vous choisissez qui participe : une personne qui n’a pas pris part à une activité n’en paie pas sa part." },
   { question: "Comment les devises sont-elles converties ?", answer: "Vous pouvez saisir un frais en euros, dollars américains, livres sterling, francs suisses ou bahts thaïlandais. Le taux vers l’euro est récupéré à l’ajout du frais, puis figé. Si le taux est indisponible, le calculateur l’indique au lieu d’inventer une valeur." },
   { question: "Mes montants sont-ils enregistrés ?", answer: "Les frais et les prénoms restent dans la session de votre onglet. Aucun compte n’est créé et aucun prénom ni montant n’est transmis au service de taux de change." },
-  { question: "Combien de frais puis-je ajouter ?", answer: "Trois frais par essai sur le site. Dans l’application Nearly, à venir sur iOS et Android, les frais partagés du Party Mode restent synchronisés avec votre groupe." },
+  { question: "Combien de frais puis-je ajouter ?", answer: "Trois frais par essai sur le site. Dans l’application Nearly, disponible sur Android et bientôt sur iPhone, les frais partagés du Party Mode restent synchronisés avec votre groupe." },
 ];
 
 const reading = ["partager-frais-week-end-entre-amis", "organiser-soiree-frais-amis", "meilleures-applications-amis"];
@@ -47,21 +47,24 @@ export default function CalculateurRemboursementPage() {
     ],
   };
   return (
-    <main className="tool-page tool-page--focused">
+    <main className="tool-page tool-page--focused tone-cobalt">
       <SiteNav current="tools" />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
-      <div className="tool-breadcrumb"><a href={sitePath("/outils/")}>← Outils &amp; activités</a><span>Frais partagés</span></div>
+      <div className="tool-breadcrumb"><a href={sitePath("/outils/")}>← Jeux &amp; outils</a><span>Frais partagés</span></div>
 
-      <header className="tool-hero tool-hero--expense">
+      <div className="playground playground--wide">
+      <header className="playground__copy">
+        <img className="playground__art" src={sitePath("/accueil/img/home-coins.webp")} alt="" width={260} height={260} />
         <p className="eyebrow"><span /> Outil gratuit · Frais partagés</p>
         <h1>Qui doit rembourser<br /><em>qui&nbsp;?</em></h1>
         <p>Ajoutez les dépenses du groupe, choisissez qui a payé et qui participe. Le calculateur indique les remboursements les plus simples, au centime près.</p>
         <div className="tool-hero__facts"><span><strong>3</strong> frais à tester</span><span><strong>5</strong> devises</span><span><strong>0</strong> compte requis</span></div>
       </header>
 
-      <section className="tool-demo-section" aria-label="Calculateur de frais partagés">
+      <section className="playground__play" aria-label="Calculateur de frais partagés">
         <ExpenseDemo />
       </section>
+      </div>
 
       <ToolGuide
         title="Comment fonctionne le calcul"

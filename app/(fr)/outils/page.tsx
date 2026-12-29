@@ -16,10 +16,10 @@ export const metadata: Metadata = {
 };
 
 const tools = [
-  { icon: "“", tag: "À deux · Conversation", title: "Piochez une question", text: "Une question pour rire, se redécouvrir ou commencer une vraie discussion.", action: "Essayer les questions", href: "/questions-couple/", tone: "rose" },
-  { icon: "◐", tag: "Seul ou à deux · Jeu", title: "Devinez la couleur", text: "Mémorisez une couleur, ou faites deviner la vôtre avec un indice. Le plus proche l’emporte.", action: "Lancer une partie", href: "/devine-la-couleur/", tone: "violet" },
-  { icon: "♡", tag: "Seul ou à deux · Test", title: "Votre langage de l’amour", text: "Dix choix pour découvrir ce qui vous fait vous sentir aimé·e, à comparer à deux.", action: "Faire le test", href: "/test-langage-amour/", tone: "sky" },
-  { icon: "€", tag: "Entre amis · Calculateur", title: "Partagez les frais", text: "Ajoutez vos dépenses et découvrez qui rembourse qui, au centime près.", action: "Ouvrir le calculateur", href: "/calculateur-remboursement/", tone: "peach" },
+  { art: "iso-talk.webp", tag: "À deux · Conversation", title: "Piochez une question", text: "Une question pour rire, se redécouvrir ou commencer une vraie discussion.", action: "Essayer les questions", href: "/questions-couple/", tone: "pink" },
+  { art: "iso-colorguess.webp", tag: "Seul ou à deux · Jeu", title: "Devinez la couleur", text: "Mémorisez une couleur, ou faites deviner la vôtre avec un indice. Le plus proche l’emporte.", action: "Lancer une partie", href: "/devine-la-couleur/", tone: "yellow" },
+  { art: "o-heart.webp", tag: "Seul ou à deux · Test", title: "Votre langage de l’amour", text: "Dix choix pour découvrir ce qui vous fait vous sentir aimé·e, à comparer à deux.", action: "Faire le test", href: "/test-langage-amour/", tone: "lilac" },
+  { art: "home-coins.webp", tag: "Entre amis · Calculateur", title: "Partagez les frais", text: "Ajoutez vos dépenses et découvrez qui rembourse qui, au centime près.", action: "Ouvrir le calculateur", href: "/calculateur-remboursement/", tone: "cobalt" },
 ];
 
 export default function ToolsPage() {
@@ -34,10 +34,12 @@ export default function ToolsPage() {
     ],
   };
   return (
-    <main className="tools-hub">
+    <main className="tools-hub tone-violet">
       <SiteNav current="tools" />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
       <header className="tools-hub__intro">
+        <img className="hub-art hub-art--left" src={sitePath("/accueil/img/iso-tictactoe.webp")} alt="" width={300} height={300} />
+        <img className="hub-art hub-art--right" src={sitePath("/accueil/img/iso-dice.webp")} alt="" width={300} height={300} />
         <p className="eyebrow"><span /> Un avant-goût de Nearly</p>
         <h1>À vous<br /><em>de jouer.</em></h1>
         <p>Choisissez une activité et partagez un moment. C’est gratuit, sans compte.</p>
@@ -45,7 +47,7 @@ export default function ToolsPage() {
       <section className="tools-grid tools-grid--four" aria-label="Outils et activités disponibles">
         {tools.map(tool => (
           <article className={`tool-choice tool-choice--${tool.tone}`} key={tool.href}>
-            <span className="tool-choice__icon" aria-hidden="true">{tool.icon}</span>
+            <img className="tool-choice__art" src={sitePath(`/accueil/img/${tool.art}`)} alt="" width={260} height={260} />
             <p className="tool-choice__tag">{tool.tag}</p>
             <h2>{tool.title}</h2>
             <p>{tool.text}</p>

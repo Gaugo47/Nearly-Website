@@ -25,7 +25,7 @@ type LegalLayoutProps = {
 
 export default function LegalLayout({ current, eyebrow, title, intro, children, updated }: LegalLayoutProps) {
   return (
-    <main className="tool-page legal-page">
+    <main className="tool-page legal-page tone-violet">
       {/* Same navigation and footer as the rest of the site: a reader of the terms can go back to the app, the tools or the blog. */}
       <SiteNav current="none" />
 

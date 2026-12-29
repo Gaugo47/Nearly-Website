@@ -30,7 +30,7 @@ const faqs = [
   { question: "Quelles questions se poser en couple ?", answer: "Alternez les registres : une question légère pour rire, une question de souvenir, une question sur vos projets et une question plus personnelle. Par exemple : « Quel petit détail chez moi te fait toujours sourire ? » ou « Si nous avions un week-end sans contraintes, où irions-nous ? »" },
   { question: "Ces questions conviennent-elles à une relation à distance ?", answer: "Oui. Le tirage comprend des questions pensées pour la distance, à poser en appel vidéo ou par message vocal. Chacun peut aussi répondre en différé, quand il est disponible." },
   { question: "Faut-il créer un compte pour tirer une question ?", answer: "Non. Le tirage fonctionne dans le navigateur, gratuitement et sans compte. Les questions tirées restent dans la session de votre onglet." },
-  { question: "Combien de questions puis-je tirer ?", answer: "Quatre par session sur le site. Dans l’application Nearly, à venir sur iOS et Android, une question du jour est proposée chaque jour à votre espace." },
+  { question: "Combien de questions puis-je tirer ?", answer: "Quatre par session sur le site. Dans l’application Nearly, disponible sur Android et bientôt sur iPhone, une question du jour est proposée chaque jour à votre espace." },
 ];
 
 const reading = ["questions-couple-a-distance", "rituels-questions-couple", "idees-rendez-vous-couple-distance"];
@@ -46,21 +46,24 @@ export default function QuestionsCouplePage() {
     ],
   };
   return (
-    <main className="tool-page tool-page--focused">
+    <main className="tool-page tool-page--focused tone-pink">
       <SiteNav current="tools" />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
-      <div className="tool-breadcrumb"><a href={sitePath("/outils/")}>← Outils &amp; activités</a><span>Questions à deux</span></div>
+      <div className="tool-breadcrumb"><a href={sitePath("/outils/")}>← Jeux &amp; outils</a><span>Questions à deux</span></div>
 
-      <header className="tool-hero tool-hero--questions">
+      <div className="playground">
+      <header className="playground__copy">
+        <img className="playground__art" src={sitePath("/accueil/img/iso-talk.webp")} alt="" width={260} height={260} />
         <p className="eyebrow"><span /> Outil gratuit · À deux</p>
         <h1>Questions à se poser<br />en <em>couple.</em></h1>
         <p>Une bonne question peut créer un vrai moment. Piochez une question, prenez le temps d’y répondre et laissez la conversation vous emmener.</p>
       </header>
 
-      <section className="tool-question-deck" aria-label="Quatre questions à essayer">
+      <section className="playground__play" aria-label="Quatre questions à essayer">
         <CoupleQuestions />
         <p>Quatre questions par session. Prenez votre temps : chacun peut passer.</p>
       </section>
+      </div>
 
       <ToolGuide
         title="Comment utiliser ces questions"
@@ -70,7 +73,7 @@ export default function QuestionsCouplePage() {
         tools={[{ label: "Faire le test des langages de l’amour", href: "/test-langage-amour/" }, { label: "Jouer à Devine la couleur", href: "/devine-la-couleur/" }]}
       />
 
-      <aside className="tools-note"><p>Une nouvelle question chaque jour dans Nearly, avec vos jeux et vos souvenirs partagés.</p><a href={sitePath("/#liste-attente")}>Rejoindre la liste d’attente <span aria-hidden="true">↗</span></a></aside>
+      <aside className="tools-note"><p>Une nouvelle question chaque jour dans Nearly, avec vos jeux et vos souvenirs partagés.</p><a href={sitePath("/#telecharger")}>Télécharger Nearly <span aria-hidden="true">↗</span></a></aside>
       <SiteFooter />
     </main>
   );

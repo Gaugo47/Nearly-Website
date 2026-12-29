@@ -29,7 +29,7 @@ const faqs = [
   { question: "Comment fonctionne le test ?", answer: "Vous répondez à trois questions sur votre façon de passer du temps ensemble. Le test recommande l’un des trois jeux Nearly et vous envoie vers l’activité du site qui s’en rapproche le plus." },
   { question: "Peut-on jouer à distance ?", answer: "Oui. La question proposée à la fin du test se joue en appel vidéo, par message ou de vive voix. Les jeux Nearly sont pensés pour être partagés même quand on ne vit pas au même endroit." },
   { question: "Le test est-il gratuit ?", answer: "Oui. Il est gratuit, sans compte et sans e-mail à fournir. Vous pouvez le refaire autant de fois que vous le souhaitez." },
-  { question: "Où retrouver ces jeux ?", answer: "Dans l’application Nearly, qui arrive bientôt sur iOS et Android. La liste d’attente permet d’être prévenu au lancement." },
+  { question: "Où retrouver ces jeux ?", answer: "Dans l’application Nearly, disponible sur Google Play. La liste d’attente permet d’être prévenu de la sortie sur iPhone." },
 ];
 
 const reading = ["jeux-a-distance-entre-amis", "idees-rendez-vous-couple-distance", "garder-le-lien-amis-distance"];
@@ -45,17 +45,18 @@ export default function GamePage() {
     ],
   };
   return (
-    <main className="tool-page tool-page--focused">
+    <main className="tool-page tool-page--focused tone-lime">
       <SiteNav current="tools" />
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
-      <div className="tool-breadcrumb"><a href={sitePath("/outils/")}>← Outils &amp; activités</a><span>Par quoi commencer</span></div>
-      <section className="game-taster section">
-        <div className="game-taster__intro">
+      <div className="tool-breadcrumb"><a href={sitePath("/outils/")}>← Jeux &amp; outils</a><span>Par quoi commencer</span></div>
+      <section className="playground">
+        <div className="playground__copy">
+          <img className="playground__art" src={sitePath("/accueil/img/iso-dice.webp")} alt="" width={260} height={260} />
           <p className="eyebrow"><span /> 3 questions · 30 secondes</p>
           <h1>Par quoi<br /><em>commencer&nbsp;?</em></h1>
           <p>Répondez instinctivement : on vous indique l’activité à essayer tout de suite, et le jeu Nearly qui vous ressemble.</p>
         </div>
-        <GameMatch />
+        <div className="playground__play"><GameMatch /></div>
       </section>
 
       <ToolGuide
@@ -66,7 +67,7 @@ export default function GamePage() {
         tools={[{ label: "Jouer à Devine la couleur", href: "/devine-la-couleur/" }, { label: "Faire le test des langages de l’amour", href: "/test-langage-amour/" }]}
       />
 
-      <aside className="tools-note"><p>Questions, quiz et jeux de soirée se retrouvent dans Nearly, avec vos espaces et vos souvenirs partagés.</p><a href={sitePath("/#liste-attente")}>Rejoindre la liste d’attente <span aria-hidden="true">↗</span></a></aside>
+      <aside className="tools-note"><p>Questions, quiz et jeux de soirée se retrouvent dans Nearly, avec vos espaces et vos souvenirs partagés.</p><a href={sitePath("/#telecharger")}>Télécharger Nearly <span aria-hidden="true">↗</span></a></aside>
       <SiteFooter />
     </main>
   );

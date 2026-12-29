@@ -295,7 +295,7 @@ export default function ExpenseDemo() {
           <span><strong>{rateLoading ? "…" : displayMoney(totalBase)}</strong> total testé</span>
         </div>
         <a className="button button--primary" href={sitePath("/#telecharger")}>Télécharger Nearly <span aria-hidden="true">↗</span></a>
-        <small>Disponible bientôt sur iOS et Android.</small>
+        <small>Disponible sur Android, bientôt sur iPhone.</small>
       </div>
     );
   }
